@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>يا مال العز | مهرجان وطني تفاعلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#006c35;--d:#03291a;--e:#0f9d6e;--gold:#d9b45a;--w:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Tajawal,Tahoma,sans-serif;color:var(--w);background:linear-gradient(160deg,#03291a,#006c35 55%,#03291a) fixed;min-height:100vh;line-height:1.7;overflow-x:hidden}
+.orb{position:fixed;width:45vmax;height:45vmax;border-radius:50%;background:radial-gradient(circle,rgba(217,180,90,.22),transparent 65%);animation:fl 16s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
+.orb+.orb{inset:auto 0 0 auto;background:radial-gradient(circle,rgba(15,157,110,.35),transparent 65%);animation-duration:21s}
+@keyframes fl{to{transform:translate(30vw,20vh) scale(1.2)}}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--gold);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:9px 16px;transition:transform .15s,background .2s}
+button:active{transform:scale(.94)}button:disabled{opacity:.6;cursor:default}
+button.gold{background:linear-gradient(135deg,#f3d88b,#c99b3b);color:#1d2b14;font-weight:900;border:0}
+button.on{background:var(--gold);color:#14240f;font-weight:700}
+header{position:sticky;top:0;z-index:5;background:rgba(3,41,26,.93);border-bottom:1px solid var(--gold);padding:8px 14px}
+.bar{display:flex;gap:8px;align-items:center;max-width:860px;margin:auto}.bar b{color:var(--gold);font-size:1.25rem;margin-inline-end:auto}
+.bar button{padding:4px 11px}
+.track{height:8px;background:#0006;border-radius:9px;max-width:860px;margin:7px auto 0;overflow:hidden}.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3d88b,#c99b3b);transition:width .8s}
+main{max-width:860px;margin:auto;padding:18px 14px 50px}
+h1{font-size:clamp(2.6rem,11vw,5rem);color:var(--gold);font-weight:900;line-height:1.3}
+h2{color:var(--gold);text-align:center;margin-bottom:8px}.c{text-align:center}
+.panel{background:rgba(255,255,255,.09);border:1px solid rgba(217,180,90,.5);border-radius:22px;padding:18px;margin-top:12px;animation:in .45s}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.tile{padding:18px 10px;font-size:1.05rem}.tile span{display:block;font-size:2.6rem}.tile small{display:block;color:#f3d88b}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px 0}
+#splash{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 30%,#0b7a46,#021b11);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:auto}
+.flag{width:min(300px,78vw);height:auto;border-radius:6px;box-shadow:0 14px 40px #0008;animation:wave 3.5s ease-in-out infinite;transform-origin:right center;flex:none}
+@keyframes wave{50%{transform:perspective(600px) rotateY(-9deg) skewY(1.5deg)}}
+svg.sky{width:100%;max-width:560px;height:auto;opacity:.9;flex:none}
+.opts{display:grid;gap:10px;margin-top:12px}.opts button{font-size:1.05rem;padding:13px}
+.opts .ok{background:#18a558}.opts .no{background:#b3372f}
+.timer{font-size:1.6rem;font-weight:900;color:var(--gold)}
+canvas{max-width:100%;border-radius:14px;display:block;margin:auto}
+#paint{touch-action:none;background:#fff;width:100%}
+.sw{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid #fff}.sw.on{outline:3px solid var(--gold);outline-offset:2px}
+.ws{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:420px;margin:10px auto}
+.ws button{aspect-ratio:1;padding:0;font-size:1.25rem;font-weight:700;border-radius:8px}
+.ws .found{background:var(--e)}.ws .sel{background:var(--gold);color:#000}
+.chip{border:1px solid var(--gold);border-radius:30px;padding:2px 12px}.chip.done{background:var(--e);text-decoration:line-through}
+input,textarea,select{width:100%;border-radius:12px;border:2px solid var(--gold);padding:10px;background:#fff;color:#10261a;margin-top:8px}
+.note{background:#fff;color:#0c3b25;border-radius:16px;padding:12px;border-top:6px solid var(--gold);overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cols div{display:grid;gap:8px;align-content:start}.cols button{min-height:64px}
+.medal{opacity:.3;filter:grayscale(1);text-align:center;font-size:2.2rem}.medal.got{opacity:1;filter:none}.medal small{display:block;font-size:.85rem}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#fff;color:#06452a;border:2px solid var(--gold);border-radius:30px;padding:8px 20px;font-weight:700;z-index:30;opacity:0;pointer-events:none;transition:.3s;width:max-content;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+.conf{position:fixed;top:-12px;width:9px;height:14px;z-index:25;pointer-events:none;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orb"></div><div class="orb"></div>
+<div id="splash">
+  <div id="sflag"></div>
+  <h1>يا مال العز</h1>
+  <p style="font-size:1.2rem">«عزنا بوجودنا.. وفخرنا بانتمائنا»</p>
+  <p>هنا تبدأ حكاية فخر.. وهنا نترك بصمتنا</p>
+  <button class="gold" id="start" style="font-size:1.35rem;padding:14px 34px;margin:14px">انطلق في رحلة العز 🚀</button>
+  <small><b>ابتدائية إياس بن معاوية</b><br>رائد النشاط: سامي الأحمدي<br>مدير المدرسة: عبدالحميد بن هليل</small>
+</div>
+<header>
+  <div class="bar"><b>يا مال العز</b><span>⭐ <span id="pts">0</span></span><button id="snd" aria-label="الأصوات">🔊</button><button id="homeBtn">🏠 الرئيسية</button></div>
+  <div class="track"><i id="prog"></i></div>
+</header>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const KEY='yamalalezz-v2';
+const blank=()=>({done:{},score:{},stars:{},msgs:[],name:'',sound:true});
+let S=blank();
+try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- الأصوات: مولّدة برمجيًا (أصلية) ولا تعمل قبل اللمس ---------- */
+let AC;
+function tone(f,t=0,d=.15,type='sine',v=.12){
+  if(!S.sound||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);
+  o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d);
+}
+const sfx={
+ click:()=>tone(520,0,.06,'triangle',.07),
+ start:()=>[392,523,659].forEach((f,i)=>tone(f,i*.11,.2,'triangle')),
+ good:()=>{tone(660,0,.12);tone(880,.1,.25)},
+ bad:()=>{tone(220,0,.2,'sawtooth',.06);tone(165,.15,.3,'sawtooth',.06)},
+ win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.13,.3,'triangle')),
+ intro:()=>{[294,392,440,587].forEach((f,i)=>tone(f,i*.28,.5,'triangle'));[147,196].forEach((f,i)=>tone(f,i*.56,.9))}
+};
+document.addEventListener('pointerdown',e=>{
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(_){}
+  if(e.target.closest('button'))sfx.click();
+});
+
+let tm;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),2600)}
+function confetti(){for(let i=0;i<70;i++){const c=el('<i class="conf"></i>');c.style.cssText=`left:${Math.random()*100}vw;background:${['#d9b45a','#fff','#0f9d6e','#f3d88b'][i%4]};animation-delay:${Math.random()}s`;document.body.append(c);setTimeout(()=>c.remove(),4200)}}
+const cheer=['أحسنتَ يا بطل الوطن! 🌟','فخرنا بكَ كبير 💚','همة حتى القمة ⛰️','إنجاز يليق بطموحك ✨','دمتَ مبدعًا 👏'];
+
+/* ---------- العلم: ثابت بلونه وشهادته وسيفه ---------- */
+const flagSVG=`<svg class="flag" viewBox="0 0 300 200" role="img" aria-label="علم المملكة العربية السعودية"><rect width="300" height="200" fill="#006c35"/><text x="150" y="92" text-anchor="middle" fill="#fff" font-family="Amiri,serif" font-weight="700" font-size="24" direction="rtl" textLength="236" lengthAdjust="spacingAndGlyphs">لَا إِلٰهَ إِلَّا الله مُحَمَّدٌ رَسُولُ الله</text><g fill="#fff"><path d="M60 138 Q75 132 90 133 L226 133 L226 141 L90 141 Q75 141 60 138Z"/><rect x="226" y="127" width="5" height="20" rx="2"/><rect x="231" y="134" width="18" height="6" rx="3"/><circle cx="251" cy="137" r="5"/></g></svg>`;
+const skyline=`<svg class="sky" viewBox="0 0 560 130" aria-label="معالم سعودية"><g fill="#d9b45a"><path d="M20 130V70l12-12v12h50v-12l12 12v60H62V100q-8-12-16 0v30z"/><path d="M130 130q4-40 0-60q-20-6-30 8q6-24 30-18q-8-18-28-16q22-14 34 8q6-22 30-16q-20 2-24 20q24-6 30 16q-14-14-32-6q-2 30 2 64z"/><path d="M235 130L250 40l3-30 3 30 15 90h-8l-10-70-10 70z"/><path d="M320 130L332 18q6-10 12 4q-10 30 0 55q10-25 0-55q6-14 12-4l12 112z"/><path d="M420 130v-35q-5-30 20-45q10-22 45-12q40 0 45 40q14 20 6 52h-40v-30h-18v-20h-16v50z"/></g></svg>`;
+
+/* ---------- التنقل والإنجاز ---------- */
+const ACT=[['quiz','🏆','تحدي فخر الوطن','مسابقة بمؤقت ونقاط'],['paint','🎨','ألوان العز','ارسم ولوّن'],['code','🧩','فكّ الشفرة','كلمات وعبارة سرية'],['print','💬','اصنع بصمتك','رسالة حب للوطن'],['future','🚀','تحدي المستقبل','صِل الإنجاز بمجاله'],['card','💌','وطن في قلبي','بطاقتك الوطنية']];
+let cleanup=null;
+function hud(){const n=ACT.filter(a=>S.done[a[0]]).length;$('#prog').style.width=n/6*100+'%';$('#pts').textContent=Object.values(S.score).reduce((a,b)=>a+b,0);$('#snd').textContent=S.sound?'🔊':'🔇'}
+function complete(id,score,stars){
+  const first=!S.done[id];S.done[id]=true;S.score[id]=Math.max(S.score[id]||0,score);S.stars[id]=Math.max(S.stars[id]||0,stars);save();hud();sfx.win();confetti();
+  toast(first&&ACT.every(a=>S.done[a[0]])?'🎉 أتممتَ الرحلة! استلم شهادتك من لوحة الإنجاز':cheer[Math.random()*cheer.length|0]+' +'+score+' نقطة');
+}
+function go(v){
+  if(cleanup){cleanup();cleanup=null}app.innerHTML='';scrollTo(0,0);
+  ({home,quiz,paint,code,print,future,card,wall,board}[v])();
+  if(ACT.some(a=>a[0]===v))sfx.start();
+}
+function frame(title){const p=el(`<section class="panel"><h2>${title}</h2><div></div></section>`);app.append(p);return p.lastElementChild}
+function endButtons(box,id){const r=el('<div class="row"><button class="gold">🔁 العب من جديد</button><button>🏠 القائمة الرئيسية</button></div>');r.children[0].onclick=()=>go(id);r.children[1].onclick=()=>go('home');box.append(r)}
+
+function home(){
+  app.append(el(`<div class="c">${skyline}<h2>محطات المهرجان</h2><p>أتمم المحطات الست لتنال شهادة «سفير العز والانتماء»</p></div>`));
+  const g=el('<div class="grid"></div>');
+  [...ACT,['wall','✨','جدار العز','نجوم ترسم الوطن'],['board','🏅','لوحة الإنجاز','أوسمتك وشهادتك']].forEach(a=>{
+    const b=el(`<button class="tile panel"><span>${a[1]}</span><b>${a[2]}</b><small>${S.done[a[0]]?'★'.repeat(S.stars[a[0]])+' مكتملة':a[3]}</small></button>`);
+    b.onclick=()=>go(a[0]);g.append(b)});
+  app.append(g);
+}
+
+/* ---------- 1. المسابقة (الإجابة الصحيحة هي الأولى ثم تُخلط) ---------- */
+const QS=[
+['في أي عام أُعلن توحيد المملكة العربية السعودية؟',['1351هـ / 1932م','1319هـ / 1902م','1365هـ / 1945م','1343هـ / 1925م'],'أعلن الملك عبدالعزيز توحيد المملكة، ونحتفي باليوم الوطني في 23 سبتمبر.'],
+['متى نحتفي بيوم التأسيس؟',['22 فبراير','11 مارس','23 سبتمبر','1 يناير'],'يوم التأسيس يخلّد قيام الدولة السعودية الأولى عام 1727م.'],
+['متى نحتفي بيوم العلم؟',['11 مارس','22 فبراير','23 سبتمبر','15 مايو'],'في 11 مارس 1937م أقرّ الملك عبدالعزيز العلم بشكله الحالي.'],
+['ما أول عاصمة للدولة السعودية الأولى؟',['الدرعية','الرياض','الأحساء','الطائف'],'الدرعية مهد الدولة، وفيها حي الطريف التاريخي.'],
+['كم عدد المناطق الإدارية في المملكة؟',['13','9','15','11'],'تتكون المملكة من 13 منطقة إدارية.'],
+['ما البحر الذي يحد المملكة من الغرب؟',['البحر الأحمر','بحر العرب','البحر المتوسط','الخليج العربي'],'البحر الأحمر غربًا، والخليج العربي شرقًا.'],
+['ما أكبر صحاري المملكة الرملية؟',['الربع الخالي','النفود الكبير','الدهناء','الجافورة'],'الربع الخالي من أكبر الصحاري الرملية المتصلة في العالم.'],
+['متى أُطلقت رؤية السعودية 2030؟',['2016م','2010م','2019م','2021م'],'أُطلقت الرؤية في أبريل 2016م.'],
+['أيٌّ مما يلي من محاور رؤية 2030؟',['اقتصاد مزدهر','اقتصاد تقليدي','مجتمع منعزل','وطن ساكن'],'محاورها: مجتمع حيوي، واقتصاد مزدهر، ووطن طموح.'],
+['ما أول موقع سعودي سُجّل في التراث العالمي لليونسكو؟',['الحِجر في العلا','جدة التاريخية','حي الطريف','واحة الأحساء'],'سُجّل الحِجر عام 2008م.'],
+['من أول رائدة فضاء سعودية؟',['ريانة برناوي','مشاعل الشميمري','غادة المطيري','حياة سندي'],'انطلقت ريانة برناوي إلى محطة الفضاء الدولية عام 2023م.'],
+['أي مدينة تستضيف إكسبو 2030؟',['الرياض','جدة','الدمام','نيوم'],'فازت الرياض باستضافة إكسبو 2030.']];
+function quiz(){
+  const box=frame('🏆 تحدي فخر الوطن'),list=shuffle(QS).slice(0,8);let i=0,score=0,right=0,iv;
+  cleanup=()=>clearInterval(iv);
+  function show(){
+    const [q,o,why]=list[i];let t=30,locked=false;
+    box.innerHTML=`<div class="row"><span>السؤال ${i+1} من ${list.length}</span><span class="timer">⏱️ <b>30</b></span><span>⭐ ${score}</span></div><h3 class="c">${q}</h3><div class="opts"></div><p class="c" id="fb"></p>`;
+    const opts=box.querySelector('.opts');
+    shuffle(o).forEach(x=>{const b=el(`<button>${x}</button>`);b.onclick=()=>answer(b,x);opts.append(b)});
+    function answer(b,x){
+      if(locked)return;locked=true;clearInterval(iv);const ok=x===o[0];
+      [...opts.children].forEach(c=>{c.disabled=true;if(c.textContent===o[0])c.classList.add('ok')});
+      if(ok){right++;score+=10+Math.ceil(t/6);sfx.good()}else{b&&b.classList.add('no');sfx.bad()}
+      box.querySelector('#fb').textContent=(ok?'✅ إجابة صحيحة! ':b?'❌ ليست صحيحة. ':'⌛ انتهى الوقت. ')+why;
+      const n=el(`<div class="row"><button class="gold">${i<list.length-1?'السؤال التالي ←':'النتيجة 🏁'}</button></div>`);
+      n.firstChild.onclick=()=>{++i<list.length?show():end()};box.append(n);
+    }
+    iv=setInterval(()=>{box.querySelector('.timer b').textContent=--t;if(t<=5)tone(900,0,.05);if(t<=0)answer(null,null)},1000);
+  }
+  function end(){const st=right>=7?3:right>=5?2:1;box.innerHTML=`<div class="c"><h1>${right}/${list.length}</h1><p>${'⭐'.repeat(st)}<br>${score} نقطة</p></div>`;complete('quiz',score,st);endButtons(box,'quiz')}
+  show();
+}
+
+/* ---------- 2. المرسم ---------- */
+function paint(){
+  const box=frame('🎨 ألوان العز'),W=600,H=440;
+  box.innerHTML=`<div class="row" id="tpl"></div><div class="row" id="tools"></div><div class="row" id="cols"></div><canvas id="paint" width="${W}" height="${H}" aria-label="لوحة الرسم"></canvas><div class="row"><button id="clr">🗑️ مسح اللوحة</button><button id="dl">📥 حفظ عملي</button><button class="gold" id="fin">✅ أنهيتُ لوحتي</button></div><p class="c">العلم يبقى بلونه وشكله الرسمي تكريمًا لشهادة التوحيد؛ لوّن ما حوله.</p>`;
+  const cv=box.querySelector('#paint'),ctx=cv.getContext('2d');
+  const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+  const col=mk(),cx=col.getContext('2d',{willReadFrequently:true}),line=mk(),lx=line.getContext('2d',{willReadFrequently:true});
+  let color='#006c35',tool='fill',size=18,down=false,last,used=false,tpl='palm';
+  const P=d=>lx.stroke(new Path2D(d));
+  const flagImg=new Image();flagImg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(flagSVG.replace('class="flag"','xmlns="http://www.w3.org/2000/svg" width="300" height="200"'));
+  const T={
+    flag:['🇸🇦 العلم',()=>{P('M448 70V420 M460 70V420 M448 70H460 M0 370Q150 320 300 370T600 360');P('M80 90q20-35 55-15q35-25 50 15q30 30-20 35H90q-45-10-10-35z')}],
+    palm:['🌴 النخلة',()=>{P('M270 400Q290 300 278 190H322Q310 300 335 400Z M273 350H325 M279 300H318 M280 250H318');P('M300 190Q220 100 110 180Q210 150 300 190 M300 190Q200 40 120 70Q230 90 300 190 M300 190Q290 40 230 25Q300 80 300 190 M300 190Q330 40 410 35Q330 90 300 190 M300 190Q400 50 490 90Q380 100 300 190 M300 190Q400 110 500 200Q390 150 300 190');P('M0 400H600')}],
+    falcon:['🦅 الصقر',()=>{P('M300 80q45 0 45 50q0 20-10 30Q450 120 560 80Q540 200 370 260L360 320L400 390L300 350L200 390L240 320L230 260Q60 200 40 80Q150 120 265 160Q255 150 255 130q0-50 45-50Z');P('M285 135l15 30 15-30Z M235 260Q300 230 365 260 M90 130Q160 200 245 215 M510 130Q440 200 355 215');lx.beginPath();lx.arc(280,115,6,0,7);lx.arc(320,115,6,0,7);lx.stroke()}],
+    masmak:['🏰 المصمك',()=>{P('M60 400V150H180V400 M420 400V150H540V400 M180 400V210H420V400 M0 400H600');P('M60 150V125H80V150H110V125H130V150H160V125H180V150 M420 150V125H440V150H470V125H490V150H520V125H540V150 M180 210V188H210V210H255V188H285V210H330V188H360V210H398V188H420V210');P('M265 400V320Q300 270 335 320V400 M100 220h40v45h-40Z M460 220h40v45h-40Z M220 255h30v35h-30Z M350 255h30v35h-30Z')}],
+    city:['🏙️ الرياض',()=>{P('M0 400H600 M90 400L130 120L140 40L150 120L190 400Z M118 220H162 M260 400L285 60Q300 45 315 70Q290 130 315 180Q340 130 325 70Q340 45 355 60L380 400Z M440 400V220H500V400 M520 400V280H575V400 M20 400V290H70V400');lx.beginPath();lx.arc(500,80,35,0,7);lx.stroke()}]
+  };
+  function render(){ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.drawImage(col,0,0);ctx.drawImage(line,0,0);if(tpl==='flag'&&flagImg.complete)ctx.drawImage(flagImg,148,90,300,200)}
+  function load(k){tpl=k;used=false;cx.clearRect(0,0,W,H);lx.clearRect(0,0,W,H);lx.strokeStyle='#14301f';lx.lineWidth=4;lx.lineJoin=lx.lineCap='round';T[k][1]();if(k==='flag'){lx.strokeRect(148,90,300,200)}render();[...box.querySelector('#tpl').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+  flagImg.onload=()=>{if(box.isConnected)render()};
+  Object.entries(T).forEach(([k,v])=>{const b=el(`<button data-k="${k}">${v[0]}</button>`);b.onclick=()=>load(k);box.querySelector('#tpl').append(b)});
+  const tools=box.querySelector('#tools');
+  [['fill','🪣 تعبئة'],['brush','🖌️ فرشاة'],['erase','🧽 ممحاة']].forEach(([k,n])=>{const b=el(`<button class="${k===tool?'on':''}">${n}</button>`);b.onclick=()=>{tool=k;[...tools.querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x===b))};tools.append(b)});
+  const rg=el('<label>الحجم <input type="range" min="4" max="50" value="18" style="width:110px;vertical-align:middle"></label>');rg.querySelector('input').oninput=e=>size=+e.target.value;tools.append(rg);
+  ['#006c35','#0f9d6e','#d9b45a','#ffffff','#8a5a2b','#e9cf9a','#c0392b','#f39c12','#87ceeb','#1f5fbf','#6b4a9e','#222222'].forEach(c=>{const b=el(`<button class="sw ${c===color?'on':''}" style="background:${c}" aria-label="لون ${c}"></button>`);b.onclick=()=>{color=c;[...box.querySelector('#cols').children].forEach(x=>x.classList.toggle('on',x===b))};box.querySelector('#cols').append(b)});
+  function flood(x,y){
+    const L=lx.getImageData(0,0,W,H).data,img=cx.getImageData(0,0,W,H),d=img.data,rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
+    const seen=new Uint8Array(W*H),st=[y*W+x];
+    while(st.length){const p=st.pop();if(seen[p])continue;seen[p]=1;
+      d[p*4]=rgb[0];d[p*4+1]=rgb[1];d[p*4+2]=rgb[2];d[p*4+3]=255;
+      if(L[p*4+3]>100)continue;const px=p%W;
+      if(px>0)st.push(p-1);if(px<W-1)st.push(p+1);if(p>=W)st.push(p-W);if(p<W*(H-1))st.push(p+W)}
+    cx.putImageData(img,0,0);
+  }
+  const pos=e=>{const r=cv.getBoundingClientRect();return[Math.min(W-1,Math.max(0,(e.clientX-r.left)*W/r.width|0)),Math.min(H-1,Math.max(0,(e.clientY-r.top)*H/r.height|0))]};
+  function stroke(a,b){cx.globalCompositeOperation=tool==='erase'?'destination-out':'source-over';cx.strokeStyle=color;cx.lineWidth=size;cx.lineCap='round';cx.beginPath();cx.moveTo(...a);cx.lineTo(b[0]+.1,b[1]);cx.stroke();cx.globalCompositeOperation='source-over'}
+  cv.onpointerdown=e=>{const p=pos(e);used=used||tool!=='erase';if(tool==='fill'){flood(...p);tone(700,0,.08)}else{down=true;last=p;cv.setPointerCapture(e.pointerId);stroke(p,p)}render()};
+  cv.onpointermove=e=>{if(!down)return;const p=pos(e);stroke(last,p);last=p;render()};
+  cv.onpointerup=cv.onpointercancel=()=>down=false;
+  box.querySelector('#clr').onclick=()=>{cx.clearRect(0,0,W,H);used=false;render()};
+  box.querySelector('#dl').onclick=()=>download(cv,'alwan-alezz.png');
+  box.querySelector('#fin').onclick=()=>{if(!used)return toast('لوّن لوحتك أولًا 🎨');complete('paint',50,3)};
+  load('palm');
+}
+function download(cv,name){cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('تم تجهيز الصورة للحفظ 📥')})}
+
+/* ---------- 3. فك الشفرة ---------- */
+const WORDS=[['وطن','دام'],['نخلة','عزك'],['رؤية','يا'],['طموح','وطن'],['الدرعية','التوحيد'],['العلا','والمجد']];
+let grid,places;
+function buildGrid(){
+  const N=8,fill='بتثجحخدذرزسشصضظعغفقكمنهوي';
+  for(;;){
+    const g=Array(64).fill('');places={};let ok=true;
+    for(const [w] of [...WORDS].sort((a,b)=>b[0].length-a[0].length)){
+      let put=false;
+      for(let t=0;t<300&&!put;t++){
+        const [dr,dc]=[[0,1],[1,0],[1,1]][Math.random()*3|0],r=Math.random()*N|0,c=Math.random()*N|0;
+        const cells=[...w].map((_,i)=>[r+dr*i,c+dc*i]);
+        if(cells.every(([y,x],i)=>y<N&&x<N&&(!g[y*N+x]||g[y*N+x]===w[i]))){places[w]=cells.map(([y,x])=>y*N+x);places[w].forEach((p,i)=>g[p]=w[i]);put=true}
+      }
+      if(!put){ok=false;break}
+    }
+    if(ok){grid=g.map(x=>x||fill[Math.random()*fill.length|0]);return}
+  }
+}
+function code(){
+  const box=frame('🧩 فكّ الشفرة');buildGrid();
+  box.innerHTML='<p class="c">المس أول حرف من الكلمة ثم آخر حرف (أفقيًا من اليمين، أو عموديًا، أو قطريًا). كل كلمة تكشف جزءًا من العبارة السرية.</p><div class="row" id="wl"></div><div class="ws"></div><p class="c" id="secret"></p><div id="arr"></div>';
+  const ws=box.querySelector('.ws'),found=new Set();let first=null,hints=0;
+  const chips=()=>{box.querySelector('#wl').innerHTML=WORDS.map(([w])=>`<span class="chip ${found.has(w)?'done':''}">${w}</span>`).join('');box.querySelector('#secret').textContent='القطع المكتشفة: '+(WORDS.filter(([w])=>found.has(w)).map(x=>x[1]).join(' • ')||'—')};
+  grid.forEach((ch,i)=>{const b=el(`<button>${ch}</button>`);b.onclick=()=>pick(i);ws.append(b)});
+  function pick(i){
+    if(first===null){first=i;ws.children[i].classList.add('sel');return}
+    ws.children[first].classList.remove('sel');
+    const hit=WORDS.find(([w])=>!found.has(w)&&((places[w][0]===first&&places[w].at(-1)===i)||(places[w][0]===i&&places[w].at(-1)===first)));
+    const same=i===first;first=null;if(same)return;
+    if(!hit){sfx.bad();toast('حاول مرة أخرى 💪');return}
+    found.add(hit[0]);places[hit[0]].forEach(p=>ws.children[p].classList.add('found'));sfx.good();chips();
+    if(found.size===WORDS.length)arrange();
+  }
+  const hb=el('<div class="row"><button>💡 تلميح</button><button>🔁 شبكة جديدة</button></div>');
+  hb.children[0].onclick=()=>{const w=WORDS.find(([w])=>!found.has(w));if(!w)return;hints++;const c=ws.children[places[w[0]][0]];c.classList.add('sel');setTimeout(()=>c.classList.remove('sel'),1500);toast('أول حرف من «'+w[0]+'»')};
+  hb.children[1].onclick=()=>go('code');box.append(hb);
+  function arrange(){
+    const goal=['دام','عزك','يا','وطن','التوحيد','والمجد'],a=box.querySelector('#arr');let n=0;
+    a.innerHTML='<h3 class="c">رتّب القطع لتكشف العبارة السرية</h3><h2 id="out">…</h2><div class="row"></div>';
+    shuffle(goal).forEach(p=>{const b=el(`<button>${p}</button>`);b.onclick=()=>{
+      if(p!==goal[n]){sfx.bad();return toast('ليست هذه القطعة التالية')}
+      b.disabled=true;n++;sfx.good();a.querySelector('#out').textContent=goal.slice(0,n).join(' ');
+      if(n===goal.length){const s=hints>2?1:hints?2:3;complete('code',80-Math.min(hints,6)*5,s);endButtons(box,'code')}
+    };a.querySelector('.row').append(b)});
+    a.scrollIntoView({behavior:'smooth'});
+  }
+  chips();
+}
+
+/* ---------- 4. بصمتي ---------- */
+function notes(box){const g=el('<div class="grid"></div>');S.msgs.slice().reverse().forEach(m=>{const d=el('<div class="note"><p></p><small></small></div>');d.querySelector('p').textContent=m.t;d.querySelector('small').textContent='✍️ '+m.n;g.append(d)});box.append(g)}
+function addMsg(t,n){S.msgs.push({t:t.slice(0,140),n:(n||'ابن الوطن').slice(0,30)});S.msgs=S.msgs.slice(-200);save()}
+function print(){
+  const box=frame('💬 اصنع بصمتك');
+  box.innerHTML='<textarea id="m" rows="3" maxlength="140" placeholder="اكتب رسالة حب وفخر لوطنك…"></textarea><input id="n" maxlength="30" placeholder="اسمك (اختياري)"><div class="row"><button class="gold" id="pub">علّق بصمتك ✨</button><button id="cp">📋 نسخ رسالتي للمعلم</button><button id="w">🌟 شاهد جدار العز</button></div>';
+  const $b=s=>box.querySelector(s);let mine=S.msgs.at(-1);
+  $b('#n').value=S.name;
+  $b('#pub').onclick=()=>{const t=$b('#m').value.trim();if(t.length<8){sfx.bad();return toast('اكتب عبارة أطول قليلًا 🌿')}
+    addMsg(t,$b('#n').value.trim());mine=S.msgs.at(-1);$b('#m').value='';box.querySelector('.grid')?.remove();notes(box);complete('print',40,3)};
+  $b('#cp').onclick=()=>{if(!mine)return toast('علّق رسالتك أولًا');copy(mine.t+' | '+mine.n)};
+  $b('#w').onclick=()=>go('wall');notes(box);
+}
+function copy(t){const fb=()=>prompt('انسخ النص:',t);navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('تم النسخ ✅'),fb):fb()}
+
+/* ---------- 5. تحدي المستقبل ---------- */
+const LV=[
+ [['🚇 قطار الرياض','النقل العام'],['👩‍🚀 رحلة ريانة برناوي','الفضاء'],['🏟️ استضافة كأس العالم 2034','الرياضة']],
+ [['🏜️ تطوير العلا','السياحة والتراث'],['📱 منصة أبشر','الخدمات الرقمية'],['🌱 مبادرة السعودية الخضراء','البيئة'],['🏥 مستشفى صحة الافتراضي','الصحة']],
+ [['🏙️ مشروع نيوم','مدن المستقبل'],['🤖 سدايا','البيانات والذكاء الاصطناعي'],['☀️ محطة سكاكا','الطاقة المتجددة'],['🎓 منصة مدرستي','التعليم عن بُعد'],['🎢 مشروع القدية','الترفيه']]];
+function future(){
+  const box=frame('🚀 تحدي المستقبل');let l=0,errors=0;
+  function level(){
+    let sel=null,left=LV[l].length;
+    box.innerHTML=`<p class="c">المستوى ${l+1} من 3 (${['سهل','متوسط','متقدم'][l]}) — اختر الإنجاز ثم مجاله</p><div class="cols"><div></div><div></div></div>`;
+    const [A,B]=box.querySelector('.cols').children;
+    shuffle(LV[l]).forEach(([a,f])=>{const b=el(`<button>${a}</button>`);b.onclick=()=>{sel&&sel.b.classList.remove('on');sel={b,f};b.classList.add('on')};A.append(b)});
+    shuffle(LV[l]).forEach(([,f])=>{const b=el(`<button>${f}</button>`);b.onclick=()=>{
+      if(!sel)return toast('اختر الإنجاز أولًا 👈');
+      if(sel.f!==f){errors++;sfx.bad();return toast('ليست المطابقة الصحيحة')}
+      sfx.good();[b,sel.b].forEach(x=>{x.disabled=true;x.classList.remove('on');x.style.background='#18a558'});sel=null;
+      if(!--left)setTimeout(()=>{if(!box.isConnected)return;if(++l<3)level();else{const s=errors<2?3:errors<5?2:1;box.innerHTML=`<div class="c"><h1>🚀</h1><p>أتممتَ المستويات الثلاثة<br>${'⭐'.repeat(s)}</p></div>`;complete('future',Math.max(30,120-errors*5),s);endButtons(box,'future')}},700);
+    };B.append(b)});
+  }
+  level();
+}
+
+/* ---------- 6. البطاقة ---------- */
+function wrap(c,text,x,y,max,lh){let line='';const out=[];for(const w of text.split(/\s+/)){let word=w;const t=line?line+' '+word:word;if(c.measureText(t).width>max&&line){out.push(line);line=word}else line=t;while(c.measureText(line).width>max){let k=line.length;while(c.measureText(line.slice(0,k)).width>max)k--;out.push(line.slice(0,k));line=line.slice(k)}}out.push(line);out.forEach((l,i)=>c.fillText(l,x,y+i*lh))}
+function land(c,kind,y,color){c.fillStyle=color;const R=(x,h,w)=>c.fillRect(x,y-h,w,h);
+  if(kind===0){[[120,170,60],[180,110,240],[420,170,60]].forEach(a=>R(...a));for(let x=120;x<480;x+=40)R(x,x<180||x>=420?190:130,20)}
+  else if(kind===1){c.beginPath();c.moveTo(60,y);c.lineTo(120,y-160);c.quadraticCurveTo(220,y-210,280,y-90);c.lineTo(360,y-190);c.quadraticCurveTo(480,y-220,540,y);c.fill()}
+  else if(kind===2){[[100,100,50],[170,160,45],[330,130,60],[420,90,70]].forEach(a=>R(...a));c.beginPath();c.moveTo(235,y);c.lineTo(270,y-250);c.lineTo(305,y);c.fill()}
+  else{c.font='110px serif';c.fillText('🌴  🌴  🌴',300,y)}
+  R(40,8,520)}
+function card(){
+  const box=frame('💌 وطن في قلبي');
+  box.innerHTML='<label>أفخر بوطني لأن…<textarea id="t" rows="3" maxlength="120"></textarea></label><input id="n" maxlength="30" placeholder="اسمك (اختياري)"><div class="row" id="bg"></div><canvas id="cv" width="600" height="750"></canvas><div class="row"><button class="gold" id="dl">📥 حفظ البطاقة</button><button id="sh">📤 مشاركة</button></div>';
+  const cv=box.querySelector('#cv'),c=cv.getContext('2d'),t=box.querySelector('#t'),n=box.querySelector('#n');n.value=S.name;
+  const BG=[['🏰 التراث','#06432a','#0f7a4a'],['⛰️ العلا','#4a2a12','#a8692f'],['🏙️ النهضة','#071a33','#0f6b6e'],['🌴 الواحة','#03361f','#0f9d6e']];let k=0;
+  function draw(){
+    const g=c.createLinearGradient(0,0,0,750);g.addColorStop(0,BG[k][1]);g.addColorStop(1,BG[k][2]);c.fillStyle=g;c.fillRect(0,0,600,750);
+    c.strokeStyle='#d9b45a';c.lineWidth=6;c.strokeRect(20,20,560,710);
+    c.direction='rtl';c.textAlign='center';c.fillStyle='#f3d88b';c.font='900 52px Tajawal';c.fillText('يا مال العز',300,100);
+    c.fillStyle='#fff';c.font='700 34px Tajawal';c.fillText('أفخر بوطني لأن…',300,175);
+    c.font='500 30px Tajawal';wrap(c,t.value.trim()||'…',300,240,480,48);
+    land(c,k,620,'#d9b45a');
+    c.fillStyle='#fff';c.font='700 26px Tajawal';c.fillText(n.value.trim()||'ابن الوطن',300,665);c.font='20px Tajawal';c.fillText('ابتدائية إياس بن معاوية 🇸🇦',300,705);
+    [...box.querySelector('#bg').children].forEach((b,i)=>b.classList.toggle('on',i===k));
+  }
+  BG.forEach((b,i)=>{const x=el(`<button>${b[0]}</button>`);x.onclick=()=>{k=i;draw()};box.querySelector('#bg').append(x)});
+  t.oninput=n.oninput=draw;draw();document.fonts&&document.fonts.ready.then(draw);
+  const ready=()=>{if(t.value.trim().length<5){sfx.bad();toast('أكمل العبارة أولًا ✍️');return false}draw();if(!S.done.card)complete('card',40,3);return true};
+  box.querySelector('#dl').onclick=()=>ready()&&download(cv,'watan-fi-qalbi.png');
+  box.querySelector('#sh').onclick=()=>{if(!ready())return;cv.toBlob(async b=>{const f=new File([b],'watan.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'يا مال العز'})}catch(e){}}else{toast('المشاركة غير مدعومة هنا، سنحفظ الصورة');download(cv,'watan.png')}})};
+}
+
+/* ---------- جدار العز: خريطة تقريبية (خط الطول، دائرة العرض) ---------- */
+const MAP=[[34.9,29.4],[36.1,29.2],[37,29.9],[38,30.5],[37,31.5],[39.2,32.15],[40.4,31.9],[42.1,31.1],[44.7,29.2],[46.5,29.1],[47.5,29],[48.4,28.5],[48.9,27.6],[49.7,27],[50.2,26.4],[50.1,25.5],[50.8,24.7],[51.6,24.3],[52.6,22.9],[55.2,22.7],[55.7,22],[55,20],[52,19],[49,18.6],[48,18],[47,17],[45.4,17.3],[43.7,17.4],[43.2,16.7],[42.8,16.4],[42.3,17.4],[41.5,18.6],[40.3,19.9],[39.2,21.3],[39,22.4],[38,24],[37.2,25],[36.4,26.1],[35.6,27.3],[34.6,28.1]];
+function wall(){
+  const box=frame('✨ جدار العز');
+  box.innerHTML='<p class="c" id="cnt"></p><canvas id="map" width="700" height="600" aria-label="خريطة المملكة من النجوم"></canvas><p class="c" id="one">المس نجمة مضيئة لتقرأ مشاركتها</p><div class="row"><button class="gold" id="add">➕ أضف بصمتك</button><button id="tm">👨‍🏫 جمع مشاركات الصف</button></div><div id="teach" hidden><textarea rows="5" placeholder="الصق هنا رسائل الطلاب، كل رسالة في سطر: العبارة | الاسم"></textarea><div class="row"><button id="imp">أضفها للخريطة</button></div></div>';
+  const cv=box.querySelector('#map'),c=cv.getContext('2d');
+  const pt=([x,y])=>[30+(x-34.5)*29.5,30+(32.3-y)*33];
+  const path=new Path2D();MAP.forEach((p,i)=>path[i?'lineTo':'moveTo'](...pt(p)));path.closePath();
+  const inside=[];for(let y=25;y<580;y+=30)for(let x=25;x<680;x+=30){const p=[x+((y/30|0)%2)*12,y];if(c.isPointInPath(path,...p))inside.push(p)}
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  for(let i=inside.length-1;i>0;i--){const j=rnd()*(i+1)|0;[inside[i],inside[j]]=[inside[j],inside[i]]}
+  let raf,f=0;
+  function star(x,y,r){c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.fill()}
+  function draw(){
+    f++;c.clearRect(0,0,700,600);c.strokeStyle='#d9b45a';c.lineWidth=2;c.stroke(path);
+    const lit=Math.min(S.msgs.length,inside.length);
+    inside.forEach(([x,y],i)=>{if(i<lit){c.shadowColor='#ffe9a8';c.shadowBlur=16;c.fillStyle='#ffe39a';star(x,y,11+Math.sin(f/20+i)*2)}else{c.shadowBlur=0;c.fillStyle='#ffffff38';c.beginPath();c.arc(x,y,3,0,7);c.fill()}});
+    c.shadowBlur=0;raf=requestAnimationFrame(draw);
+  }
+  const info=()=>box.querySelector('#cnt').textContent=`${S.msgs.length} مشاركة مضيئة من ${inside.length} نجمة لإكمال الخريطة`;
+  cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*700/r.width,y=(e.clientY-r.top)*600/r.height;const i=inside.findIndex(([a,b])=>Math.hypot(a-x,b-y)<18);const m=S.msgs[i];if(i>=0&&m){box.querySelector('#one').textContent=`«${m.t}» — ${m.n}`;sfx.good()}};
+  box.querySelector('#add').onclick=()=>go('print');
+  box.querySelector('#tm').onclick=()=>box.querySelector('#teach').hidden^=1;
+  box.querySelector('#imp').onclick=()=>{const ta=box.querySelector('textarea');let k=0;ta.value.split('\n').forEach(l=>{const i=l.lastIndexOf('|'),t=(i<0?l:l.slice(0,i)).trim(),n=i<0?'':l.slice(i+1).trim();if(t&&!S.msgs.some(m=>m.t===t.slice(0,140)&&m.n===(n||'ابن الوطن'))){addMsg(t,n);k++}});ta.value='';info();toast('أضيفت '+k+' مشاركة ✨');if(k)sfx.win()};
+  info();draw();cleanup=()=>cancelAnimationFrame(raf);
+}
+
+/* ---------- لوحة الإنجاز والشهادة ---------- */
+function board(){
+  const box=frame('🏅 لوحة الإنجاز'),all=ACT.every(a=>S.done[a[0]]),n=ACT.filter(a=>S.done[a[0]]).length;
+  box.append(el(`<p class="c">أتممتَ ${n} من 6 — مجموع نقاطك ${$('#pts').textContent}</p>`));
+  const g=el('<div class="grid"></div>');ACT.forEach(a=>g.append(el(`<div class="medal ${S.done[a[0]]?'got':''}">🏅<small>${a[2]}<br>${S.done[a[0]]?'★'.repeat(S.stars[a[0]])+' • '+S.score[a[0]]+' نقطة':'لم تكتمل'}</small></div>`)));box.append(g);
+  if(all){
+    const f=el('<div><input maxlength="35" placeholder="اكتب اسمك الثلاثي"><div class="row"><button class="gold">🎓 أصدر شهادتي</button></div><canvas width="1000" height="700" hidden></canvas><div class="row"><button hidden>📥 حفظ الشهادة</button></div></div>');
+    const [inp]=f.getElementsByTagName('input'),[mk,dl]=f.getElementsByTagName('button'),cv=f.querySelector('canvas');inp.value=S.name;
+    mk.onclick=async()=>{const name=inp.value.trim();if(!name){sfx.bad();return toast('اكتب اسمك أولًا')}S.name=name;save();try{await document.fonts.ready}catch(e){}
+      const c=cv.getContext('2d');c.fillStyle='#fdfaf0';c.fillRect(0,0,1000,700);c.strokeStyle='#006c35';c.lineWidth=22;c.strokeRect(25,25,950,650);c.strokeStyle='#c99b3b';c.lineWidth=4;c.strokeRect(55,55,890,590);
+      c.direction='rtl';c.textAlign='center';const T=(t,y,s,col='#0c3b25',w=700)=>{c.fillStyle=col;c.font=`${w} ${s}px Tajawal`;c.fillText(t,500,y,840)};
+      T('مبادرة «يا مال العز»',120,30);T('شهادة سفير العز والانتماء',200,52,'#a87d22',900);T('تُمنح للطالب',275,28);T(name,350,50,'#006c35',900);T('لإتمامه جميع محطات المهرجان الوطني التفاعلي',420,28);T('سائلين الله أن يديم على وطننا عزه وأمنه',465,26);
+      T('مجموع النقاط: '+$('#pts').textContent+'   •   '+new Date().toLocaleDateString('ar-SA-u-ca-gregory'),515,22);
+      c.fillStyle='#0c3b25';c.font='700 22px Tajawal';c.font='700 19px Tajawal';c.fillText('رائد النشاط: سامي الأحمدي',710,578,400);c.fillText('مدير المدرسة: عبدالحميد بن هليل',290,578,400);T('ابتدائية إياس بن معاوية',618,22);
+      cv.hidden=dl.hidden=false;sfx.win();confetti()};
+    dl.onclick=()=>download(cv,'shahada-safirat-alezz.png');box.append(f);
+  }else box.append(el('<p class="c">🔒 تُفتح الشهادة بعد إتمام المحطات الست</p>'));
+  const r=el('<div class="row"><button>♻️ بدء رحلة جديدة (لطالب آخر)</button></div>');
+  r.firstChild.onclick=()=>{if(confirm('سيُمسح التقدم والنقاط على هذا الجهاز. تبقى مشاركات جدار العز. متابعة؟')){S={...blank(),msgs:S.msgs,sound:S.sound};save();hud();go('home')}};box.append(r);
+}
+
+$('#sflag').innerHTML=flagSVG;
+$('#start').onclick=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(_){}sfx.intro();$('#splash').remove();go('home')};
+$('#homeBtn').onclick=()=>go('home');
+$('#snd').onclick=()=>{S.sound=!S.sound;save();hud();toast(S.sound?'الأصوات مفعّلة':'الأصوات متوقفة')};
+hud();
+</script>
+</body>
+</html>
